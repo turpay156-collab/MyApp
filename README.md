@@ -1,30 +1,34 @@
-# AndroidApp — Android project starter
+# FinTrack — личные финансы
 
-Modern Android starter built with Kotlin, Jetpack Compose and Material 3.
+FinTrack is an Android personal finance tracker with a premium dark interface, built using Kotlin, Jetpack Compose and Material 3.
+
+## Features
+
+- Track income and expenses in euros.
+- View balance and recent transactions.
+- Review expense breakdown by category.
+- Filter and delete transactions.
+- Store entries locally on the device.
 
 ## Build APK
 
-Every push to `main` starts GitHub Actions. You can also start a build manually from **Actions → Android APK → Run workflow**.
+Every push to `main` starts the **Android APK** GitHub Actions workflow. You can also start it manually from **Actions → Android APK → Run workflow**.
 
-After a successful build, download **Android-debug-apk** from the workflow run's Artifacts section.
+After a successful run, download the **Android-debug-apk** artifact.
 
-## Stack
+## Technology
 
 - Kotlin 2.0.21
 - Android Gradle Plugin 8.7.3
-- Gradle 8.9
 - JDK 17
-- Jetpack Compose / Material 3
-- Navigation Compose
-- DataStore Preferences
+- Jetpack Compose and Material 3
 - Android SDK 35
-- Minimum Android 6.0 (API 23)
+- Minimum Android version: 6.0 (API 23)
 
-## Package identity
+## Application ID
 
-The starter uses `com.example.androidapp`. Change both `namespace` and `applicationId` in `app/build.gradle.kts` before publishing a distinct app.
+- Namespace: `com.example.androidapp`
+- Application ID: `com.example.fintrack`
+- Debug application ID: `com.example.fintrack.debug`
 
-
-## FinTrack
-
-A premium dark personal finance tracker for Android. Track income and expenses, review recent transactions, and explore category spending analytics. All entries are stored locally on the device.
+The project includes adaptive launcher icon resources and a GitHub Actions workflow for building the debug APK.
