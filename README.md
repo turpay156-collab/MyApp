@@ -23,3 +23,8 @@ After a successful build, download **Android-debug-apk** from the workflow run's
 ## Package identity
 
 The starter uses `com.example.androidapp`. Change both `namespace` and `applicationId` in `app/build.gradle.kts` before publishing a distinct app.
+
+
+## FinTrack
+
+A premium dark personal finance tracker for Android. Track income and expenses, review recent transactions, and explore category spending analytics. All entries are stored locally on the device.
