@@ -1,34 +1,48 @@
-# FinTrack — личные финансы
+# FinTrack — Android personal finance app
 
-FinTrack is an Android personal finance tracker with a premium dark interface, built using Kotlin, Jetpack Compose and Material 3.
+FinTrack is a premium dark-themed Android app for tracking income, expenses and spending categories. Data is stored locally on the device.
 
-## Features
+## Build and verification
 
-- Track income and expenses in euros.
-- View balance and recent transactions.
-- Review expense breakdown by category.
-- Filter and delete transactions.
-- Store entries locally on the device.
+The **Android CI** workflow runs automatically for pushes and pull requests to `main`. It:
 
-## Build APK
+1. Sets up JDK 17, Gradle 8.9 and Android SDK 35.
+2. Runs JVM unit tests.
+3. Runs Android Lint and fails on lint errors.
+4. Builds both Debug and Release APK variants.
+5. Publishes APKs and lint reports as workflow artifacts.
 
-Every push to `main` starts the **Android APK** GitHub Actions workflow. You can also start it manually from **Actions → Android APK → Run workflow**.
+Open **GitHub → Actions → Android CI** to view the result and download artifacts.
 
-After a successful run, download the **Android-debug-apk** artifact.
+## App configuration
 
-## Technology
+- Application ID / namespace: `com.fintrack.app`
+- Debug application ID: `com.fintrack.app.debug`
+- Minimum Android: 6.0 (API 23)
+- Compile / target SDK: 35
+- Kotlin: 2.0.21
+- Android Gradle Plugin: 8.7.3
+- Gradle: 8.9
+- JDK: 17
+- UI: Jetpack Compose and Material 3
 
-- Kotlin 2.0.21
-- Android Gradle Plugin 8.7.3
-- JDK 17
-- Jetpack Compose and Material 3
-- Android SDK 35
-- Minimum Android version: 6.0 (API 23)
+## Release signing (optional)
 
-## Application ID
+The workflow always builds a Release APK. Without signing secrets it is an **unsigned** APK, suitable for build verification but not direct installation.
 
-- Namespace: `com.example.androidapp`
-- Application ID: `com.example.fintrack`
-- Debug application ID: `com.example.fintrack.debug`
+To produce a signed Release APK, add these repository Actions secrets:
 
-The project includes adaptive launcher icon resources and a GitHub Actions workflow for building the debug APK.
+- `ANDROID_KEYSTORE_BASE64` — Base64-encoded keystore file.
+- `ANDROID_KEYSTORE_PASSWORD` — keystore password.
+- `ANDROID_KEY_ALIAS` — key alias.
+- `ANDROID_KEY_PASSWORD` — key password.
+
+Keep the keystore and passwords private. Never commit them to the repository. With all four secrets configured, the workflow signs the Release APK automatically.
+
+## Project structure
+
+- `app/src/main/java/com/fintrack/app` — application source code.
+- `app/src/main/res` — launcher icons and Android resources.
+- `app/src/test` — local JVM unit tests.
+- `.github/workflows/android.yml` — CI, checks and APK builds.
+- `.github/dependabot.yml` — dependency update configuration.
