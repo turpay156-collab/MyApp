@@ -308,8 +308,9 @@ private class FightView : View {
             val yy = h*.89f
             if (py < h*.75f || abs(py-yy) > h*.12f) return 0
             val centers = floatArrayOf(.065f,.155f,.265f,.72f,.835f,.935f)
+            val actions = intArrayOf(1,2,3,6,4,5)
             val index = centers.indices.minByOrNull { abs(px-w*centers[it]) } ?: 0
-            return if (abs(px-w*centers[index]) < h*.09f) index+1 else 0
+            return if (abs(px-w*centers[index]) < h*.09f) actions[index] else 0
         }
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
