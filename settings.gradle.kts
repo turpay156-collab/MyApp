@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AndroidApp"
+rootProject.name = "FinTrack"
 include(":app")
